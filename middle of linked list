@@ -1,0 +1,14 @@
+# Given a singly linked list of 'N' nodes. The objective is to determine the middle node of a singly linked list. However, if the list has an even number of nodes, we return the second middle node.
+Node *findMiddle(Node *head) {
+    if(head == NULL) return NULL;
+
+    Node* slow = head;
+    Node* fast = head;
+
+    while(fast != NULL && fast->next != NULL) {
+        slow = slow->next;          // moves 1 step
+        fast = fast->next->next;    // moves 2 steps
+    }
+
+    return slow; 
+}
